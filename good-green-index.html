@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Green Mix Salad · Delivery food</title>
+<meta name="description" content="Comida caseira, leve e saborosa entregue na sua porta. Bowls, wraps, massas, saladas e pratos do dia.">
+<link rel="icon" href="logo-good-green.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#73283C;   /* cor da logo */
+  --vinho2:#4A1727;
+  --verde:#00B048;   /* verde da logo: complementar do vinho */
+  --verde2:#0B7A3B;
+  --creme:#FFF6E5;
+  --tomate:#E8473F;
+  --tx:#2B1A20;
+  --fd:'Fraunces',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--fb);color:var(--tx);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--fd);line-height:1.1;font-weight:800}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+section{padding:clamp(60px,9vw,110px) 0}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+
+/* Cabeçalho */
+header{position:fixed;inset:0 0 auto;z-index:50;background:var(--vinho);color:var(--creme);padding:10px 0;transition:.3s}
+header.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;font:800 1.2rem var(--fd)}
+.logo img{width:52px;height:52px;border-radius:50%;transition:.5s}
+.logo:hover img{transform:rotate(360deg)}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav a:not(.btn){font-weight:500;position:relative;padding:4px 0}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--verde);transition:.3s}
+nav a:not(.btn):hover::after{width:100%}
+.btn{display:inline-block;background:var(--verde);color:#fff;font:700 1rem var(--fb);padding:13px 26px;border-radius:999px;border:0;cursor:pointer;transition:.3s;box-shadow:0 8px 22px rgba(0,176,72,.4)}
+.btn:hover{transform:translateY(-3px) scale(1.04);background:#0ac957}
+.btn.alt{background:transparent;border:2px solid var(--creme);box-shadow:none;color:var(--creme)}
+.btn.alt:hover{background:var(--creme);color:var(--vinho)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative;z-index:60}
+.burger span,.burger span::before,.burger span::after{content:"";position:absolute;left:10px;width:24px;height:3px;background:var(--creme);border-radius:3px;transition:.3s}
+.burger span{top:20px}.burger span::before{left:0;top:-8px}.burger span::after{left:0;top:8px}
+.burger.on span{background:transparent}
+.burger.on span::before{top:0;transform:rotate(45deg)}
+.burger.on span::after{top:0;transform:rotate(-45deg)}
+
+/* Hero */
+.hero{min-height:100svh;background:radial-gradient(circle at 72% 40%,#8f3550 0,var(--vinho) 45%,var(--vinho2) 100%);color:var(--creme);display:flex;align-items:center;position:relative;overflow:hidden;padding:130px 0 150px}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7.5vw,5.2rem)}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg);animation:rise .8s cubic-bezier(.2,.9,.3,1.2) forwards}
+.hero p{max-width:46ch;font-size:1.15rem;margin:22px 0 32px;opacity:0;animation:fade 1s .9s forwards}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade 1s 1.2s forwards}
+.emblem{position:relative;aspect-ratio:1;width:min(430px,86%);margin-inline:auto}
+.emblem img{position:absolute;inset:9%;width:82%;border-radius:50%;box-shadow:0 24px 50px rgba(0,0,0,.4);animation:bob 6s ease-in-out infinite}
+.emblem svg{position:absolute;inset:0;width:100%;height:100%}
+.ring{fill:none;stroke:var(--verde);stroke-width:3;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.2s .3s ease-out forwards}
+.dash{fill:none;stroke:var(--creme);stroke-width:1.4;stroke-dasharray:2 9;opacity:.6;transform-origin:50% 50%;animation:spin 40s linear infinite}
+.fl{position:absolute;font-size:clamp(1.8rem,5vw,3rem);animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.fl:nth-of-type(1){top:2%;left:8%}.fl:nth-of-type(2){top:12%;right:2%;animation-delay:-1.5s}.fl:nth-of-type(3){bottom:8%;left:2%;animation-delay:-3s}.fl:nth-of-type(4){bottom:2%;right:10%;animation-delay:-2s}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:110px;overflow:hidden}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:wave 14s linear infinite}
+.waves svg+svg{animation-duration:9s;animation-direction:reverse;opacity:.6}
+
+/* Faixa */
+.marquee{background:var(--verde);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font:800 1.2rem var(--fd)}
+.marquee div{display:inline-block;animation:slide 30s linear infinite}
+.marquee span{margin:0 24px}
+
+/* Diferenciais */
+.title{font-size:clamp(2rem,5vw,3.1rem);color:var(--vinho);margin-bottom:14px}
+.lead{max-width:56ch;margin-bottom:34px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.feat{background:#fff;border-radius:24px;padding:28px;border-bottom:6px solid var(--verde);transition:.35s}
+.feat:nth-child(even){border-color:var(--vinho)}
+.feat:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 18px 30px rgba(115,40,60,.18)}
+.feat .e{font-size:2.6rem;display:block;margin-bottom:8px;transition:.4s}
+.feat:hover .e{transform:scale(1.25) rotate(-12deg)}
+.feat h3{font-size:1.25rem;margin-bottom:6px;color:var(--vinho)}
+
+/* Pratos do dia */
+.hoje{background:var(--verde2);color:#fff}
+.hoje .title{color:#fff}
+.dias{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.dia{background:var(--creme);color:var(--tx);border-radius:26px;padding:30px;position:relative;overflow:hidden;transition:.4s}
+.dia:hover{transform:translateY(-8px)}
+.dia::after{content:attr(data-e);position:absolute;right:-8px;bottom:-14px;font-size:6rem;opacity:.18;transition:.5s}
+.dia:hover::after{transform:rotate(15deg) scale(1.2)}
+.dia .tag{display:inline-block;background:var(--vinho);color:var(--creme);font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:999px;margin-bottom:12px}
+.dia h3{font-size:1.35rem;margin-bottom:8px;color:var(--vinho)}
+.dia .pr{display:block;margin-top:14px;font:800 1.5rem var(--fd);color:var(--verde2)}
+
+/* Cardápio */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 30px}
+.tab{background:#fff;color:var(--vinho);border:2px solid var(--vinho);padding:10px 20px;border-radius:999px;font:700 .95rem var(--fb);cursor:pointer;transition:.3s}
+.tab.on,.tab:hover{background:var(--vinho);color:var(--creme)}
+.panel{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.panel.on{display:grid}
+.prato{background:#fff;border-radius:22px;padding:24px;animation:pop .5s backwards;transition:.3s;border-left:6px solid var(--verde)}
+.prato:nth-child(2){animation-delay:.1s}.prato:nth-child(3){animation-delay:.2s}
+.prato:hover{transform:translateY(-6px);box-shadow:0 16px 28px rgba(115,40,60,.16)}
+.prato .em{font-size:2.2rem;display:block;margin-bottom:4px;transition:.4s}
+.prato:hover .em{transform:scale(1.3) rotate(-10deg)}
+.prato h3{font-size:1.2rem;color:var(--vinho);margin-bottom:6px}
+.prato p{font-size:.95rem;opacity:.85}
+.prato .pr{display:block;margin-top:12px;font:800 1.3rem var(--fd);color:var(--verde2)}
+.prato s{font:500 .9rem var(--fb);opacity:.55;margin-right:6px}
+.mais{text-align:center;margin-top:34px}
+
+/* Como pedir */
+.pedir{background:var(--vinho);color:var(--creme)}
+.promo{background:var(--tomate);color:#fff;border-radius:28px;padding:28px 32px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:38px;animation:pulseb 3s ease-in-out infinite}
+.promo b{font:800 clamp(1.6rem,4vw,2.4rem) var(--fd);display:block;line-height:1.1}
+.promo .btn{background:#fff;color:var(--tomate);box-shadow:none}
+.pedir .title{color:var(--creme)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
+.step{position:relative;padding:26px;border:2px dashed rgba(255,246,229,.4);border-radius:24px;counter-increment:s;transition:.3s}
+.step:hover{border-color:var(--verde);transform:scale(1.03)}
+.step::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--verde);color:#fff;font:800 1.3rem var(--fd);margin-bottom:12px}
+
+/* Contato */
+.contato{text-align:center;background:var(--creme)}
+.contato .info{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin:26px 0 34px}
+.contato .info p{max-width:240px}
+.contato b{color:var(--vinho)}
+footer{background:var(--vinho2);color:var(--creme);text-align:center;padding:26px 0;font-size:.9rem}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:pulse 2.2s infinite}
+
+/* Revelar ao rolar */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wave{to{transform:translateX(-50%)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,176,72,.7)}70%,100%{box-shadow:0 0 0 18px rgba(0,176,72,0)}}
+@keyframes pulseb{50%{transform:scale(1.02)}}
+
+@media(max-width:820px){
+  .burger{display:block}
+  nav ul{position:fixed;inset:0 0 auto;top:0;flex-direction:column;justify-content:center;gap:26px;height:100svh;background:var(--vinho2);font-size:1.5rem;transform:translateX(100%);transition:.45s}
+  nav ul.open{transform:none}
+  .hgrid{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-inline:auto}
+  .hero .cta{justify-content:center}
+  .hero{padding:110px 0 130px}
+  .emblem{width:min(300px,78%);order:-1}
+  .logo span{font-size:1.05rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span,.hero p,.hero .cta,.rv{opacity:1;transform:none}.ring{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><img src="logo-good-green.png" alt="Logo Good Green"><span>Good Green</span></a>
+    <nav>
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+      <ul id="menu">
+        <li><a href="#diferenciais">Sobre</a></li>
+        <li><a href="#hoje">Pratos do dia</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#pedir">Como pedir</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a class="btn go" target="_blank" rel="noopener">Pedir agora</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hgrid">
+    <div>
+      <h1 id="h1">Comida caseira, leve e entregue na sua porta.</h1>
+      <p>Bowls, wraps, massas, saladas e pratos do dia feitos com ingredientes frescos. Peça em poucos cliques.</p>
+      <div class="cta"><a class="btn go" target="_blank" rel="noopener">Pedir delivery</a><a href="#cardapio" class="btn alt">Ver cardápio</a></div>
+    </div>
+    <div class="emblem">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="dash" cx="100" cy="100" r="97"/><circle class="ring" cx="100" cy="100" r="100" transform="rotate(-90 100 100)" style="stroke-dasharray:630;stroke-dashoffset:630" /></svg>
+      <img src="logo-good-green.png" alt="Good Green Mix Salad">
+      <span class="fl">🍅</span><span class="fl">🥑</span><span class="fl">🥬</span><span class="fl">🫐</span>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 0 300 60 T600 60 T900 60 T1200 60 V120 H0Z" fill="#00B048"/></svg>
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 72 Q150 22 300 72 T600 72 T900 72 T1200 72 V120 H0Z" fill="#00B048"/></svg>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="diferenciais">
+  <div class="wrap">
+    <h2 class="title rv">Comida de verdade, sem complicação</h2>
+    <p class="lead rv">Da salada ao prato feito, tudo é preparado para você comer bem no dia a dia.</p>
+    <div class="feats">
+      <div class="feat rv"><span class="e">🥗</span><h3>Ingredientes frescos</h3><p>Folhas, legumes e frutas frescas em cada prato.</p></div>
+      <div class="feat rv"><span class="e">🌾</span><h3>Opções leves</h3><p>Massas sem glúten e empanados no farelo de aveia.</p></div>
+      <div class="feat rv"><span class="e">🍚</span><h3>Sabor caseiro</h3><p>Arroz soltinho, feijão fresquinho e farofa de quinoa.</p></div>
+      <div class="feat rv"><span class="e">🧒</span><h3>Menu kids</h3><p>Porções pensadas para os pequenos, com carinho.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="hoje" id="hoje">
+  <div class="wrap">
+    <h2 class="title rv">Pratos especiais</h2>
+    <p class="lead rv">Sabores que mudam ao longo da semana. Confira o de hoje no app de pedidos.</p>
+    <div class="dias">
+      <article class="dia rv" data-e="🥩"><span class="tag">Terça</span><h3>Medalhão de mignon com molho de mostarda</h3><p>Acompanha farofa de quinoa, batata salteada e brócolis salteado no alho.</p><span class="pr">R$ 59,00</span></article>
+      <article class="dia rv" data-e="🍝"><span class="tag">Quinta</span><h3>Espaguete sem glúten, molho de bacon e espinafre</h3><p>Acompanha filé de frango empanado na aveia.</p><span class="pr">R$ 43,00</span></article>
+      <article class="dia rv" data-e="🧀"><span class="tag">Menu especial</span><h3>Burrata com pesto + prato principal</h3><p>Entrada e prato principal juntos, em várias combinações.</p><span class="pr">a partir de R$ 49,90</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="cardapio">
+  <div class="wrap">
+    <h2 class="title rv">Cardápio</h2>
+    <div class="tabs rv" role="tablist">
+      <button class="tab on" data-t="p1" role="tab">Mais pedidos</button>
+      <button class="tab" data-t="p2" role="tab">Leves e funcionais</button>
+      <button class="tab" data-t="p3" role="tab">Wraps</button>
+      <button class="tab" data-t="p4" role="tab">Saladas e açaí</button>
+    </div>
+    <div class="panel on" id="p1">
+      <article class="prato"><span class="em">🍳</span><h3>Bife à cavalo</h3><p>Bife de alcatra grelhado com ovo frito, arroz, feijão, couve e farofa de quinoa.</p><span class="pr">R$ 37,00</span></article>
+      <article class="prato"><span class="em">🍝</span><h3>Nhoque de batata doce à bolonhesa</h3><p>Nhoque artesanal recheado com muçarela de búfala e molho caseiro.</p><span class="pr">R$ 45,00</span></article>
+      <article class="prato"><span class="em">🍗</span><h3>Penne ao bechamel com frango crocante</h3><p>Molho cremoso com brócolis e filé empanado no farelo de aveia.</p><span class="pr"><s>R$ 43,00</s>R$ 34,90</span></article>
+    </div>
+    <div class="panel" id="p2">
+      <article class="prato"><span class="em">🥣</span><h3>Bowl de frango crispy</h3><p>Frango crocante com molho de iogurte, quinoa, grão-de-bico e abacaxi caramelizado.</p><span class="pr">R$ 29,90</span></article>
+      <article class="prato"><span class="em">🐟</span><h3>Tilápia com purê de banana</h3><p>Filé grelhado, farofa de quinoa e vinagrete fresco.</p><span class="pr">R$ 48,00</span></article>
+      <article class="prato"><span class="em">🥞</span><h3>Panqueca de espinafre com frango</h3><p>Massa leve recheada com frango desfiado e cream cheese.</p><span class="pr">R$ 26,00</span></article>
+    </div>
+    <div class="panel" id="p3">
+      <article class="prato"><span class="em">🌯</span><h3>Wrap Mexicano</h3><p>Chilli, guacamole, creme azedo e cheddar. Preço de lançamento.</p><span class="pr"><s>R$ 36,00</s>R$ 32,00</span></article>
+      <article class="prato"><span class="em">🧀</span><h3>Wrap de frango com cream cheese</h3><p>Frango grelhado, cream cheese e mix fresco de legumes.</p><span class="pr">R$ 28,00</span></article>
+      <article class="prato"><span class="em">🍣</span><h3>Wrap de salmão com cream cheese</h3><p>Salmão grelhado, queijo derretido, cebolinha, alface e tomate.</p><span class="pr">R$ 48,00</span></article>
+    </div>
+    <div class="panel" id="p4">
+      <article class="prato"><span class="em">🥬</span><h3>Salada caipira</h3><p>Alface, couve, cenoura, repolho roxo, tomate cereja e frango desfiado.</p><span class="pr">R$ 22,00</span></article>
+      <article class="prato"><span class="em">🧀</span><h3>Burrata com molho pesto</h3><p>Entrada cremosa, novidade da casa.</p><span class="pr">R$ 28,90</span></article>
+      <article class="prato"><span class="em">🍇</span><h3>Açaí puro 500 ml</h3><p>Também disponível em 300 ml, por R$ 15,00.</p><span class="pr">R$ 18,00</span></article>
+    </div>
+    <div class="mais rv"><a class="btn go" target="_blank" rel="noopener">Ver cardápio completo e pedir</a></div>
+  </div>
+</section>
+
+<section class="pedir" id="pedir">
+  <div class="wrap">
+    <div class="promo rv"><div><b>10% de desconto</b>no primeiro pedido, a partir de R$ 45,00</div><a class="btn go" target="_blank" rel="noopener">Ativar desconto</a></div>
+    <h2 class="title rv">Peça em 3 passos</h2>
+    <div class="steps">
+      <div class="step rv"><h3>Escolha</h3><p>Abra o cardápio e monte o seu pedido.</p></div>
+      <div class="step rv"><h3>Confirme</h3><p>Informe o endereço e a forma de pagamento.</p></div>
+      <div class="step rv"><h3>Receba</h3><p>Acompanhe o pedido e aproveite em casa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap rv">
+    <h2 class="title">Vamos comer bem?</h2>
+    <div class="info">
+      <p><b>Endereço</b><br>Rua do restaurante, 000 · Bairro</p>
+      <p><b>Funcionamento</b><br>Segunda a sábado, 11h às 15h</p>
+      <p><b>Pedidos</b><br>Online, pelo nosso cardápio digital</p>
+    </div>
+    <a class="btn go" target="_blank" rel="noopener">Pedir agora</a>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Good Green Mix Salad · Delivery food</footer>
+<a class="btn fab go" target="_blank" rel="noopener">🥗 Pedir</a>
+
+<script>
+const ANOTA='https://pedido.anota.ai/loja/GoodGreenmixSaladLtda';
+document.querySelectorAll('.go').forEach(a=>a.href=ANOTA);
+const h1=document.getElementById('h1');
+h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${i*.1+.2}s">${w}</span>`).join(' ');
+document.getElementById('mq').innerHTML=('<span>Bowls</span><span>🥑</span><span>Wraps</span><span>🍅</span><span>Massas</span><span>🥬</span><span>Saladas</span><span>🍇</span><span>Açaí</span><span>🥕</span>').repeat(6);
+const hd=document.querySelector('header');
+addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>20),{passive:true});
+const bg=document.querySelector('.burger'),ul=document.getElementById('menu');
+const tg=o=>{ul.classList.toggle('open',o);bg.classList.toggle('on',o);bg.setAttribute('aria-expanded',o)};
+bg.onclick=()=>tg(!ul.classList.contains('open'));
+ul.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tg(false)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')});
+</script>
+</body>
+</html>
